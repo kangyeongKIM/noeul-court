@@ -193,7 +193,7 @@ body.run #arw{display:flex;align-items:center;gap:8px;top:50%;translate:0 -50%;b
  #title{padding:max(18px,var(--t)) max(18px,var(--r)) calc(18px + var(--b)) max(18px,var(--l))}
  body.run #run{left:var(--l);top:var(--t);transform:none}body.run #quit{right:var(--r);top:var(--t)}
  #run b{font-size:36px}#run>div{padding:7px 13px 8px}#run .clk{min-width:72px}#run .pt{min-width:146px}#run #rs{gap:4px;margin-left:8px;vertical-align:4px}#rs i{width:11px;height:11px}
- #shoot{background:var(--ball)!important;border-color:#fff!important;color:#1d0c28!important}#shoot:active{background:#fff!important}#stick{background:#24112f90}#stick i{background:#fff}
+ #shoot{background:var(--ball)!important;border-color:#fff!important;color:#1d0c28!important}#shoot:active{background:#fff!important}#stick{background:#24112f1f;border-color:#ffffff4d;transition:opacity .4s,background .15s,border-color .15s}#stick i{background:#ffffff52;box-shadow:0 0 0 1px #24112f33;transition:background .15s}#stick.on{background:#24112f33;border-color:#ffffff80}#stick.on i{background:#ffffff8c}
  #over{padding:var(--t) var(--r) max(16px,var(--b)) var(--l)}
  #modes button,#plT button,#go{touch-action:pan-y}#title{touch-action:pan-y}
 }
@@ -1175,7 +1175,7 @@ document.addEventListener('pointerlockchange',()=>{drag=null;if(document.pointer
 canvas.addEventListener('wheel',e=>{e.preventDefault();cam.zoom=clamp(cam.zoom*(1+e.deltaY*.0008),.6,1.5)},{passive:false});
 let stickOff=()=>{};
 {const s=$('stick'),k=s.firstElementChild;let id=null;const mv=e=>{const r=s.getBoundingClientRect();let x=(e.clientX-r.left-64)/50,y=(e.clientY-r.top-64)/50;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}stick.x=x;stick.y=-y;k.style.transform=`translate(${x*40}px,${y*40}px)`};
- s.onpointerdown=e=>{if(id!==null)return;id=e.pointerId;s.setPointerCapture(id);mv(e)};s.onpointermove=e=>{if(e.pointerId===id)mv(e)};stickOff=()=>{id=null;stick.x=stick.y=0;k.style.transform=''};s.onpointerup=s.onpointercancel=s.onlostpointercapture=e=>{if(e.pointerId===id)stickOff()};
+ s.onpointerdown=e=>{if(id!==null)return;id=e.pointerId;s.setPointerCapture(id);s.classList.add('on');mv(e)};s.onpointermove=e=>{if(e.pointerId===id)mv(e)};stickOff=()=>{id=null;s.classList.remove('on');stick.x=stick.y=0;k.style.transform=''};s.onpointerup=s.onpointercancel=s.onlostpointercapture=e=>{if(e.pointerId===id)stickOff()};
  const b=$('shoot');let bid=null;b.onpointerdown=e=>{if(bid!==null)return;bid=e.pointerId;b.setPointerCapture(bid);press()};b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>{if(e.pointerId!==bid)return;bid=null;release();if(shot.rel===0)tip(false)};b.oncontextmenu=e=>e.preventDefault()}
 // 휴대폰: 첫 실행 안내와 슛 기록 창
 function tip(on){const m=$('tip');if(on===m.classList.contains('open'))return;m.classList.toggle('open',on);if(!on)try{localStorage.setItem('noeul-tip','1')}catch{}}
