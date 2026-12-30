@@ -147,6 +147,14 @@
   font-style: normal;
   font-display: swap;
   font-weight: 400;
+  src: url(./black-han-sans-korean-400-normal-21.woff2) format("woff2");
+  unicode-range: U+F7, U+2018-2019;
+}
+@font-face {
+  font-family: 'Black Han Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
   src: url(./black-han-sans-korean-400-normal-66.woff2) format("woff2");
   unicode-range: U+B356, U+B35B, U+B35E, U+B36B, U+B381, U+B384, U+B390, U+B394, U+B3A0-B3A1, U+B3A8, U+B3AC, U+B3CE, U+B3D0, U+B3DB, U+B3DD, U+B3E0, U+B3E4, U+B3E8;
 }
@@ -349,6 +357,14 @@
   font-weight: 400;
   src: url(./ibm-plex-sans-kr-korean-400-normal-20.woff2) format("woff2");
   unicode-range: U+2DA, U+2160, U+2194, U+3132, U+3146, U+3149, U+339D, U+AC2D, U+ADC8, U+ADD3, U+AF48, U+B014, U+B134-B135, U+B158, U+B2AA, U+B35F, U+B6A4, U+B9CF, U+BB63, U+BD23, U+BE91, U+C29B, U+C3F4, U+C42C, U+C55C, U+C573, U+C58F, U+C78C, U+C7DD, U+C8F5, U+CAD1, U+CC48, U+CF10, U+CF20, U+D03C, U+D07D, U+D2A0, U+D30E, U+D38D, U+D3A8, U+D3C8, U+D5E5, U+D5F9, U+D6E4, U+FF02, U+FF1C;
+}
+@font-face {
+  font-family: 'IBM Plex Sans KR';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./ibm-plex-sans-kr-korean-400-normal-21.woff2) format("woff2");
+  unicode-range: U+A2-A5, U+AC, U+B1-B3, U+B6, U+B9, U+BC-BE, U+F7, U+2C7, U+2D0, U+2D8-2D9, U+2DB-2DD, U+2015-2016, U+2018-2019, U+2020-2021, U+2025, U+2030, U+2033, U+203C, U+203E, U+2074, U+207F, U+2081-2084, U+2109, U+2113, U+2116, U+2121, U+2126, U+212B, U+2153-2154;
 }
 @font-face {
   font-family: 'IBM Plex Sans KR';
@@ -571,6 +587,14 @@
   font-style: normal;
   font-display: swap;
   font-weight: 500;
+  src: url(./ibm-plex-sans-kr-korean-500-normal-21.woff2) format("woff2");
+  unicode-range: U+A2-A5, U+AC, U+B1-B3, U+B6, U+B9, U+BC-BE, U+F7, U+2C7, U+2D0, U+2D8-2D9, U+2DB-2DD, U+2015-2016, U+2018-2019, U+2020-2021, U+2025, U+2030, U+2033, U+203C, U+203E, U+2074, U+207F, U+2081-2084, U+2109, U+2113, U+2116, U+2121, U+2126, U+212B, U+2153-2154;
+}
+@font-face {
+  font-family: 'IBM Plex Sans KR';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
   src: url(./ibm-plex-sans-kr-korean-500-normal-66.woff2) format("woff2");
   unicode-range: U+B342-B353, U+B356-B357, U+B359-B35B, U+B35D-B35E, U+B360-B363, U+B366, U+B368, U+B36A-B36D, U+B36F, U+B372-B373, U+B375-B377, U+B379-B37F, U+B381-B382, U+B384, U+B386-B38B, U+B38D-B3C3, U+B3C6-B3C7, U+B3C9-B3CA, U+B3CD-B3D3, U+B3D6, U+B3D8, U+B3DA-B3F7;
 }
@@ -781,6 +805,14 @@
   font-weight: 600;
   src: url(./ibm-plex-sans-kr-korean-600-normal-20.woff2) format("woff2");
   unicode-range: U+2DA, U+2160, U+2194, U+3132, U+3146, U+3149, U+339D, U+AC2D, U+ADC8, U+ADD3, U+AF48, U+B014, U+B134-B135, U+B158, U+B2AA, U+B35F, U+B6A4, U+B9CF, U+BB63, U+BD23, U+BE91, U+C29B, U+C3F4, U+C42C, U+C55C, U+C573, U+C58F, U+C78C, U+C7DD, U+C8F5, U+CAD1, U+CC48, U+CF10, U+CF20, U+D03C, U+D07D, U+D2A0, U+D30E, U+D38D, U+D3A8, U+D3C8, U+D5E5, U+D5F9, U+D6E4, U+FF02, U+FF1C;
+}
+@font-face {
+  font-family: 'IBM Plex Sans KR';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(./ibm-plex-sans-kr-korean-600-normal-21.woff2) format("woff2");
+  unicode-range: U+A2-A5, U+AC, U+B1-B3, U+B6, U+B9, U+BC-BE, U+F7, U+2C7, U+2D0, U+2D8-2D9, U+2DB-2DD, U+2015-2016, U+2018-2019, U+2020-2021, U+2025, U+2030, U+2033, U+203C, U+203E, U+2074, U+207F, U+2081-2084, U+2109, U+2113, U+2116, U+2121, U+2126, U+212B, U+2153-2154;
 }
 @font-face {
   font-family: 'IBM Plex Sans KR';

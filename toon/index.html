@@ -4,10 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Just SHOOT 카툰</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Just SHOOT 카툰">
 <meta name="description" content="Just SHOOT 카툰, 만화처럼 그린 3D 농구 슛 게임. PC와 휴대폰 브라우저에서 바로 플레이하세요.">
 <meta property="og:title" content="Just SHOOT 카툰">
 <meta property="og:description" content="Just SHOOT 카툰, 만화처럼 그린 3D 농구 슛 게임">
-<meta name="theme-color" content="#24344a">
+<meta name="theme-color" content="#c0dae5">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🏀%3C/text%3E%3C/svg%3E">
 <script type="importmap">{"imports":{"three":"../vendor/three/build/three.module.min.js"},"scopes":{"https://unpkg.com/three@0.170.0/":{"three":"https://unpkg.com/three@0.170.0/build/three.module.min.js"}}}</script>
 <link rel="modulepreload" href="../vendor/three/build/three.module.min.js">
@@ -22,6 +28,11 @@
 <link rel="modulepreload" href="../vendor/three/examples/jsm/shaders/CopyShader.js">
 <link rel="modulepreload" href="../vendor/three/examples/jsm/shaders/LuminosityHighPassShader.js">
 <link rel="modulepreload" href="../vendor/three/examples/jsm/shaders/OutputShader.js">
+<link rel="preload" as="fetch" href="player/player.json" crossorigin>
+<link rel="preload" as="fetch" href="player/skin.jpg" crossorigin>
+<link rel="preload" as="fetch" href="player/wear.jpg" crossorigin>
+<link rel="preload" as="fetch" href="player/hair.png" crossorigin>
+<link rel="preload" as="fetch" href="player/motion.json" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 *{box-sizing:border-box;min-width:0}
@@ -244,13 +255,31 @@ body.run #arw{background:var(--sun);color:var(--ink);border:2px solid var(--ink)
 @media(pointer:coarse){#stick{background:#faf8f31f!important;border:2px solid #2a2f3a4d!important}#stick i{background:#faf8f373!important;border:2px solid #2a2f3a59!important}#stick:active{background:#faf8f333!important;border-color:#2a2f3a73!important}#stick:active i{background:#faf8f3a6!important}}
 /* 슛 버튼도 조이스틱처럼 옅게, 누르는 동안만 또렷하게 */
 @media(pointer:coarse){#shoot{background:#cf765059!important;border:2px solid #2a2f3a59!important;box-shadow:none!important;color:#ffffffd9!important;text-shadow:0 1px 3px #2a2f3a99}#shoot:active{background:#cf7650b3!important;border-color:#2a2f3a99!important;color:#fff!important;transform:none!important}}
+/* ---------- 휴대폰: 플레이 중에는 메뉴 단추만 남기고, 설정은 큰 창으로 연다 ---------- */
+#mhead,#face,#a2hs{display:none}
+@media(max-width:620px){#cnt{font-size:18vw}}
+@media(pointer:coarse){
+ #face{display:block}#opts{flex-flow:row nowrap!important;max-width:none!important;gap:8px}#set{order:0!important}#opts>button{min-height:46px;min-width:46px}#opts>#set{padding:0 18px;font-size:16px}
+ body.fsok #fs{width:46px}#score{max-width:calc(100vw - var(--l) - var(--r) - 146px)!important}
+ body:has(#more:not([hidden])) #opts{z-index:7}
+ #more:not([hidden]){position:fixed;inset:0;margin:0;width:auto;max-width:none!important;max-height:none!important;pointer-events:auto;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;background:#2a2f3ab8;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));align-content:safe center;gap:10px;padding:var(--t) max(var(--r),calc(50vw - 330px)) max(16px,var(--b)) max(var(--l),calc(50vw - 330px))}
+ #more>*{order:0!important;touch-action:pan-y}#more>button{width:100%;min-height:50px;padding:4px 10px;font-size:15px;line-height:1.25;word-break:keep-all}
+ #mhead{display:flex;grid-column:1/-1;align-items:center;justify-content:space-between;color:#fff;font:400 26px/1 "Black Han Sans",sans-serif}#opts #mclose{min-height:50px;padding:0 20px;font-size:16px;background:var(--ball)!important;color:#fff}
+ #tip p{word-break:keep-all}#mhead b{font-weight:400}body:has(#more:not([hidden])) .hud:not(#opts),body:has(#more:not([hidden])) #opts>button{visibility:hidden}
+ #a2hs:not([hidden]){display:block;grid-column:1/-1;margin:2px 0;color:#fff;font-size:14px;line-height:1.5;word-break:keep-all}
+ #ask{width:auto;grid-column:1/-1}#ask button{min-height:48px}
+ #shoot::after{content:'';position:absolute;inset:-14px;border-radius:50%}
+ #stick.on{background:#faf8f333!important;border-color:#2a2f3a73!important}#stick.on i{background:#faf8f3a6!important}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:500px){#cnt{font-size:13vw}#more:not([hidden]){gap:8px}#more>button{min-height:46px}}
 </style>
 </head>
 <body class="title">
 <canvas id="c" tabindex="0" aria-label="농구 코트"></canvas>
 <div id="rply" aria-hidden="true"><p><b>다시 보기</b><span></span></p></div>
 <div id="score" class="hud panel"><b><span id="made" style="all:unset">0</span><small> / <span id="att" style="all:unset">0</span></small></b><span id="stat">첫 슛을 던져보세요</span></div>
-<div id="opts" class="hud"><button id="tod" class="panel">밤으로 바꾸기</button><button id="ven" class="panel">장소: 노을 코트</button><button id="set" class="panel" aria-expanded="false">설정</button><button id="rec" class="panel" aria-controls="chart" aria-expanded="false">슛 기록</button><button id="fs" class="panel" aria-label="전체화면으로 보기"><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><svg class="in" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button><div id="more" hidden><button id="qual" class="panel">화질: 자동</button><button id="fpsb" class="panel" aria-pressed="false">속도 표시 꺼짐</button><button id="flow" class="panel">시간 흐름 켜짐</button><button id="rep" class="panel">다시 보기 켜짐</button><button id="lvl" class="panel">타이밍: 보통</button><button id="reb" class="panel">공: 자동으로 받기</button><button id="mus" class="panel">음악 켜짐</button><button id="snd" class="panel">소리 켜짐</button><button id="shk" class="panel">흔들림과 진동: 보통</button><button id="homeb" class="panel">처음 화면으로</button><button id="guide" class="panel">조작 안내</button><button id="reset" class="panel">기록 초기화</button><div id="ask" class="panel" role="alertdialog" aria-labelledby="askt" hidden><p id="askt">슛 기록과 모든 최고 기록을 지울까요? 되돌릴 수 없어요.</p><div><button id="keep">취소</button><button id="wipe">지우기</button></div></div></div></div>
+<div id="opts" class="hud"><button id="tod" class="panel">밤으로 바꾸기</button><button id="ven" class="panel">장소: 노을 코트</button><button id="set" class="panel" aria-expanded="false">설정</button><button id="rec" class="panel" aria-controls="chart" aria-expanded="false">슛 기록</button><button id="fs" class="panel" aria-label="전체화면으로 보기"><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><svg class="in" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button><div id="more" hidden><div id="mhead"><b>메뉴</b><button id="mclose" class="panel">코트로 돌아가기</button></div><button id="qual" class="panel">화질: 자동</button><button id="fpsb" class="panel" aria-pressed="false">속도 표시 꺼짐</button><button id="flow" class="panel">시간 흐름 켜짐</button><button id="rep" class="panel">다시 보기 켜짐</button><button id="face" class="panel">골대 따라 보기 꺼짐</button><button id="lvl" class="panel">타이밍: 보통</button><button id="reb" class="panel">공: 자동으로 받기</button><button id="mus" class="panel">음악 켜짐</button><button id="snd" class="panel">소리 켜짐</button><button id="shk" class="panel">흔들림과 진동: 보통</button><button id="homeb" class="panel">처음 화면으로</button><button id="guide" class="panel">조작 안내</button><button id="reset" class="panel">기록 초기화</button><p id="a2hs" hidden>전체화면으로 하려면 Safari 공유 단추에서 ‘홈 화면에 추가’를 누르고, 홈 화면에 생긴 아이콘으로 여세요.</p><div id="ask" class="panel" role="alertdialog" aria-labelledby="askt" hidden><p id="askt">슛 기록과 모든 최고 기록을 지울까요? 되돌릴 수 없어요.</p><div><button id="keep">취소</button><button id="wipe">지우기</button></div></div></div></div>
 <div id="chart" class="hud panel"><canvas id="cc" width="600" height="560"></canvas><p id="ctext">슛 위치 기록</p><p id="clegend"></p><button id="cclose">코트로 돌아가기</button></div>
 <div id="hint" class="hud panel"><kbd>WASD</kbd>이동 <kbd>Shift</kbd>달리기 <kbd>Space</kbd>길게 눌렀다 놓아 슛 <kbd>마우스</kbd><span id="hm">화면을 누르면 둘러보기</span></div>
 <div id="ember" aria-hidden="true"></div>
@@ -263,7 +292,7 @@ body.run #arw{background:var(--sun);color:var(--ink);border:2px solid var(--ink)
 <div id="pow" aria-hidden="true"><svg viewBox="-100 -100 200 200"></svg><b></b></div>
 <div id="msg" class="hud" aria-live="polite"></div>
 <div id="stick" class="hud"><i></i></div><button id="shoot" class="hud">슛</button>
-<div id="tip" class="hud panel" role="note"><p><b>왼쪽 원</b> 밀어서 이동, 끝까지 밀면 달리기</p><p><b>슛 버튼</b> 길게 누르고 초록 구간에서 놓기</p><p><b>화면 밀기</b> 고개 돌려 둘러보기</p><button id="tipok">알겠어요</button></div>
+<div id="tip" class="hud panel" role="note"><p><b>왼쪽 아래</b> 밀어서 이동, 끝까지 밀면 달리기</p><p><b>슛 버튼</b> 길게 누르고 초록 구간에서 놓기</p><p><b>나머지 화면</b> 밀어서 고개 돌리기</p><button id="tipok">알겠어요</button></div>
 <div id="fade" aria-hidden="true"><b></b></div>
 <div id="pick" role="dialog" aria-label="장소 고르기" hidden><div><h2>어디에서 던질까요?</h2><div id="plP" class="pl"></div><button id="pickX">그대로 하기</button></div></div>
 <div id="title"><h1 aria-label="Just SHOOT"><svg viewBox="0 0 693 356" aria-hidden="true"><g transform="translate(36 0) skewX(-6)"><path fill="#fff" d="M21.1 78.7Q16.3 78.7 12.3 76.8Q8.3 74.9 5.9 71.2Q3.6 67.5 3.6 62.1V44H17.8V61.2Q17.8 63.1 18.5 64.3Q19.3 65.4 21 65.4Q24.2 65.4 24.2 61.4V6H38.7V60Q38.7 65.7 36.5 69.9Q34.2 74.1 30.3 76.4Q26.3 78.7 21.1 78.7ZM58.8 78.7Q53.9 78.7 51.3 76.6Q48.7 74.6 47.8 70.9Q46.9 67.2 46.9 62.3V16.6H61.6V60.6Q61.6 64.3 62.2 65.7Q62.7 67.2 64.8 67.2Q67.1 67.2 67.7 65.2Q68.3 63.1 68.3 59.9V16.6H82.9V78H68.3V71.5Q66.9 75 65 76.8Q63 78.7 58.8 78.7ZM108.6 78.7Q90.5 78.7 90.5 60.2V55.4H105.2V62.6Q105.2 64.7 106 65.8Q106.8 67 108.6 67Q111.8 67 111.8 62.2Q111.8 58.2 110.2 56.3Q108.5 54.3 106.1 52.4L98.2 46.4Q94.6 43.6 92.6 40.4Q90.7 37.2 90.7 31.5Q90.7 26.2 93.2 22.8Q95.8 19.3 99.9 17.7Q104.1 16 108.9 16Q126.7 16 126.7 33.8V34.9H111.6V32.6Q111.6 30.8 110.9 29Q110.3 27.3 108.5 27.3Q105.4 27.3 105.4 30.6Q105.4 33.9 108 35.8L117.1 42.4Q121.3 45.5 124.2 49.7Q127.1 53.9 127.1 60.9Q127.1 69.6 122.2 74.1Q117.2 78.7 108.6 78.7ZM147.2 78.7Q141.3 78.7 139.2 76.1Q137.1 73.6 137.1 68.4V30.2H133V19H137.1V6H151.4V19H155.5V30.2H151.4V65Q151.4 66.5 151.8 67.1Q152.3 67.7 153.7 67.7Q154.7 67.7 155.5 67.6V77.5Q155 77.7 152.4 78.2Q149.8 78.7 147.2 78.7ZM56.4 301.8Q29 301.8 16.9 288.2Q4.8 274.5 4.8 244.8V225.2H44.3V250.2Q44.3 257.2 46.4 261.1Q48.5 265 53.8 265Q59.2 265 61.3 261.8Q63.4 258.6 63.4 251.4Q63.4 242.2 61.6 236Q59.8 229.8 55.3 224.1Q50.8 218.5 42.8 211L24.9 194Q4.8 175 4.8 150.6Q4.8 125 16.6 111.6Q28.5 98.2 51 98.2Q78.5 98.2 90.1 112.8Q101.6 127.5 101.6 157.4H60.9V143.6Q60.9 139.5 58.6 137.3Q56.2 135 52.3 135Q47.5 135 45.3 137.7Q43.1 140.3 43.1 144.5Q43.1 148.8 45.3 153.6Q47.6 158.5 54.3 164.9L77.4 187Q84.3 193.6 90.1 201Q95.9 208.3 99.4 218Q103 227.7 103 241.7Q103 269.9 92.6 285.9Q82.2 301.8 56.4 301.8ZM120.2 300V100H160V171.5H178.9V100H218.7V300H178.9V209.3H160V300ZM502.1 301.8Q478.1 301.8 465.5 287.3Q452.8 272.8 452.8 245.5V150.5Q452.8 124.8 465.4 111.5Q477.9 98.2 502.1 98.2Q526.3 98.2 538.9 111.5Q551.4 124.8 551.4 150.5V245.5Q551.4 272.8 538.8 287.3Q526.1 301.8 502.1 301.8ZM502.5 265Q511.5 265 511.5 247.4V149.8Q511.5 135 502.7 135Q492.7 135 492.7 150.1V247.6Q492.7 256.9 495 261Q497.2 265 502.5 265ZM588.7 300V138.4H565V100H652.5V138.4H628.7V300Z"/><g transform="translate(-21.0 0) skewX(6)"><circle cx="336" cy="200" r="101" fill="#f4691e"/><path d="M235 200h202M336 99v202M263 129q63 71 0 141M408 129q-63 71 0 141" fill="none" stroke="#2a1233" stroke-width="8"/></g><path d="M453 304L480 321M502 304L480 321M502 304L524 321M552 304L524 321M480 321L463 337M480 321L502 337M524 321L502 337M524 321L541 337M463 337L486 351M502 337L486 351M502 337L518 351M541 337L518 351M477 304L457 321M477 304L502 321M527 304L502 321M527 304L547 321M457 321L483 337M502 321L483 337M502 321L521 337M547 321L521 337M483 337L469 351M483 337L502 351M521 337L502 351M521 337L535 351" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></g></svg></h1><div id="modes" role="group" aria-label="게임 방식"></div><p id="intro">강바람 부는 반코트에 공 하나. 길게 누르고, 초록 구간에서 놓으세요.</p><button id="go" disabled>코트 준비 중</button><div id="plT" class="pl" role="group" aria-label="장소"></div></div>
@@ -844,11 +873,11 @@ const LV=[['여유',.2],['보통',.135],['정밀',.085]],PERIOD=.74;
 /* ---------- 저장: 기록과 설정을 따로 둔다. 저장소가 막히거나 값이 깨져도 기본값으로 진행 ---------- */
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},json(k){try{return JSON.parse(store.get(k))}catch{return null}},put(k,v){try{localStorage.setItem(k,v)}catch{}},del(k){try{localStorage.removeItem(k)}catch{}}};
 const count=(v,max=1e6)=>Number.isFinite(v)?clamp(Math.floor(v),0,max):0;
-const recData=()=>({made:S.made,att:S.att,m3:S.m3,a3:S.a3,streak:S.streak,shots:S.shots}),setData=()=>({lvl:S.lvl,auto:S.auto,music:S.music,sound:S.sound,view:S.view,night:S.pref,flow:S.flow,replay:S.replay,place:S.place??'river',shake:S.shake});
+const recData=()=>({made:S.made,att:S.att,m3:S.m3,a3:S.a3,streak:S.streak,shots:S.shots}),setData=()=>({lvl:S.lvl,auto:S.auto,music:S.music,sound:S.sound,view:S.view,night:S.pref,flow:S.flow,replay:S.replay,place:S.place??'river',shake:S.shake,face:!!S.face});
 const saveRec=()=>store.put('toon-rec',JSON.stringify(recData())),saveSet=()=>store.put('toon-set',JSON.stringify(setData()));
 function useRec(d){if(!d||typeof d!=='object')return;S.att=count(d.att);S.made=count(d.made,S.att);S.a3=count(d.a3,S.att);S.m3=count(d.m3,Math.min(S.made,S.a3));S.streak=count(d.streak,S.made);S.best=Math.max(S.best,S.streak);
  S.shots=(Array.isArray(d.shots)?d.shots:[]).filter(s=>Array.isArray(s)&&Number.isFinite(s[0])&&Number.isFinite(s[1])).slice(-200).map(([x,z,m])=>[x,z,+!!m])}
-function useSet(d){if(!d||typeof d!=='object')return;if([0,1,2].includes(d.lvl))S.lvl=d.lvl;if([0,1,2].includes(d.shake))S.shake=d.shake;for(const k of['auto','music','sound','night','flow','replay'])if(typeof d[k]==='boolean')S[k]=d[k];S.pref=S.night;if(typeof d.place==='string')S.place=d.place}
+function useSet(d){if(!d||typeof d!=='object')return;if([0,1,2].includes(d.lvl))S.lvl=d.lvl;if([0,1,2].includes(d.shake))S.shake=d.shake;for(const k of['auto','music','sound','night','flow','replay','face'])if(typeof d[k]==='boolean')S[k]=d[k];S.pref=S.night;if(typeof d.place==='string')S.place=d.place}
 S.best=count(+store.get('toon-best'));useRec(store.json('toon-rec'));useSet(store.json('toon-set'));
 let slow=1;
 const cam={yaw:PI,pitch:-.06,zoom:1,idle:9,pos:V(9,8,16),look:V(0,1.5,3),fov:40,snap:true};
@@ -1211,7 +1240,7 @@ addEventListener('orientationchange',()=>setTimeout(resize,300));
 const look=(dx,dy,k)=>{cam.yaw=wrap(cam.yaw-dx*k);cam.pitch=clamp(cam.pitch-dy*k,S.view===2?-1.2:-.75,S.view===2?1.1:.35);cam.idle=0};
 let drag=null,noLock=false;const lockFail=()=>{if(noLock||document.pointerLockElement)return;noLock=true;$('hm').textContent='왼쪽 버튼 슛, 오른쪽 버튼 누르고 둘러보기'};document.addEventListener('pointerlockerror',lockFail);
 document.addEventListener('pointerlockchange',()=>{if(!noLock)$('hm').textContent=document.pointerLockElement?'누르고 있다 놓아 슛, Esc로 커서 꺼내기':'화면을 누르면 둘러보기'});
-canvas.addEventListener('pointerdown',e=>{if(!S.play)return;canvas.focus();if(document.pointerLockElement){mPress();return}if(drag&&e.pointerType!=='mouse')return;
+canvas.addEventListener('pointerdown',e=>{if(!S.play)return;canvas.focus();if(document.pointerLockElement){mPress();return}if(stickAt(e))return;if(drag&&e.pointerType!=='mouse')return;
  if(S.view===0){if(e.pointerType==='mouse')mPress();return}if(noLock&&e.pointerType==='mouse'&&e.button===0){mPress();return}drag={id:e.pointerId,x:e.clientX,y:e.clientY};try{canvas.setPointerCapture(e.pointerId)}catch{}
  if(e.pointerType==='mouse'&&!noLock)try{canvas.requestPointerLock?canvas.requestPointerLock()?.catch?.(e=>{if(e?.name!=='InUseAttributeError'&&!/exited|user/i.test(e?.message??''))lockFail()}):lockFail()}catch{lockFail()}});
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!e.buttons){drag=null;mRelease()}if(document.pointerLockElement){look(e.movementX,e.movementY,.0024);return}if(drag&&e.pointerId===drag.id){look(e.clientX-drag.x,e.clientY-drag.y,.005);drag.x=e.clientX;drag.y=e.clientY}});
@@ -1221,9 +1250,10 @@ canvas.addEventListener('contextmenu',e=>e.preventDefault());
 // 잠금이 늦게 걸려도 쿼터뷰에서는 커서를 돌려준다
 document.addEventListener('pointerlockchange',()=>{drag=null;if(document.pointerLockElement&&S.view===0)document.exitPointerLock()});
 canvas.addEventListener('wheel',e=>{e.preventDefault();cam.zoom=clamp(cam.zoom*(1+e.deltaY*.0008),.6,1.5)},{passive:false});
-let stickOff=()=>{};
+let stickOff=()=>{},stickAt=()=>false;
 {const s=$('stick'),k=s.firstElementChild;let id=null;const mv=e=>{const r=s.getBoundingClientRect();let x=(e.clientX-r.left-64)/50,y=(e.clientY-r.top-64)/50;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}stick.x=x;stick.y=-y;k.style.transform=`translate(${x*40}px,${y*40}px)`};
- s.onpointerdown=e=>{if(id!==null)return;id=e.pointerId;s.setPointerCapture(id);mv(e)};s.onpointermove=e=>{if(e.pointerId===id)mv(e)};stickOff=()=>{id=null;stick.x=stick.y=0;k.style.transform=''};s.onpointerup=s.onpointercancel=s.onlostpointercapture=e=>{if(e.pointerId===id)stickOff()};
+ const grab=e=>{id=e.pointerId;try{s.setPointerCapture(id)}catch{}s.classList.add('on');mv(e)};s.onpointerdown=e=>{if(id===null)grab(e)};
+ stickAt=e=>{if(!coarse||e.pointerType==='mouse'||id!==null||e.clientX>W*.42||e.clientY<H*(W>H?.4:.55))return false;const r=s.getBoundingClientRect();s.style.translate=`${clamp(e.clientX,60,W)-r.left-64}px ${clamp(e.clientY,0,H-60)-r.top-64}px`;grab(e);return true};s.onpointermove=e=>{if(e.pointerId===id)mv(e)};stickOff=()=>{id=null;s.classList.remove('on');s.style.translate='';stick.x=stick.y=0;k.style.transform=''};s.onpointerup=s.onpointercancel=s.onlostpointercapture=e=>{if(e.pointerId===id)stickOff()};
  const b=$('shoot');let bid=null;b.onpointerdown=e=>{if(bid!==null)return;bid=e.pointerId;b.setPointerCapture(bid);press()};b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>{if(e.pointerId!==bid)return;bid=null;release();if(shot.rel===0)tip(false)};b.oncontextmenu=e=>e.preventDefault()}
 // 휴대폰: 첫 실행 안내와 슛 기록 창
 function tip(on){const m=$('tip');if(on===m.classList.contains('open'))return;m.classList.toggle('open',on);if(!on)try{localStorage.setItem('toon-tip','1')}catch{}}
@@ -1233,6 +1263,12 @@ $('tipok').onclick=()=>tip(false);$('guide').onclick=()=>{$('set').click();tip(t
 function setView(v){S.view=v;saveSet();cam.snap=false;cam.pitch=v===2?.03:-.06;cam.yaw=v?hoopYaw():cam.yaw;$('dot').style.display=v===2?'block':'none';if(v===0&&document.pointerLockElement)document.exitPointerLock()}
 $('tod').onclick=e=>{S.pref=!S.night;if(!S.pref&&S.flow){S.flow=false;flowText()}setTime(S.pref,calm||VEN.cur.indoor?1.5:7);e.currentTarget.blur()};
 $('set').onclick=e=>{const m=$('more');m.hidden=!m.hidden;$('set').setAttribute('aria-expanded',!m.hidden);e.currentTarget.blur()};
+// 휴대폰: 자주 안 쓰는 단추는 메뉴 창 안으로 옮긴다
+const menuOff=()=>{if(!$('more').hidden)$('set').click()};$('mclose').onclick=menuOff;
+if(coarse){$('set').textContent='메뉴';$('mhead').after($('rec'),$('ven'),$('tod'));$('more').addEventListener('click',e=>{if(e.target===e.currentTarget)menuOff()});for(const i of['rec','ven'])$(i).addEventListener('click',menuOff);
+ $('a2hs').hidden=!(/iP(hone|od)/.test(navigator.userAgent)&&!navigator.standalone&&document.querySelector('link[rel=manifest]'))}
+const faceText=()=>$('face').textContent=S.face?'골대 따라 보기 켜짐':'골대 따라 보기 꺼짐';
+$('face').onclick=e=>{S.face=!S.face;faceText();e.currentTarget.blur()};
 $('qual').onclick=e=>{setQuality([3,2,0,1][S.q]);try{localStorage.setItem('toon-quality',S.q)}catch{}e.currentTarget.blur()};
 $('fpsb').onclick=e=>{fpsOn=!fpsOn;$('fps').hidden=!fpsOn;$('fps').textContent='재는 중';$('fpsb').textContent=fpsOn?'속도 표시 켜짐':'속도 표시 꺼짐';$('fpsb').setAttribute('aria-pressed',fpsOn);e.currentTarget.blur()};
 const flowText=()=>$('flow').textContent=S.flow?'시간 흐름 켜짐':'시간 흐름 꺼짐';
@@ -1243,8 +1279,8 @@ $('lvl').onclick=e=>{S.lvl=(S.lvl+1)%3;e.target.textContent='타이밍: '+LV[S.l
 $('reb').onclick=e=>{S.auto=!S.auto;e.target.textContent=S.auto?'공: 자동으로 받기':'공: 직접 줍기';e.target.blur()};
 $('mus').onclick=e=>{S.music=!S.music;$('mus').textContent=S.music?'음악 켜짐':'음악 꺼짐';if(AC)musicBus.gain.setTargetAtTime(S.music?.5:0,AC.currentTime,.1);e.currentTarget.blur()};
 $('snd').onclick=e=>{S.sound=!S.sound;$('snd').textContent=S.sound?'소리 켜짐':'소리 꺼짐';if(AC)master.gain.setTargetAtTime(S.sound?.8:0,AC.currentTime,.05);e.currentTarget.blur()};
-for(const i of['tod','flow','rep','lvl','reb','mus','snd'])$(i).addEventListener('click',saveSet);
-function showSet(){$('lvl').textContent='타이밍: '+LV[S.lvl][0];$('reb').textContent=S.auto?'공: 자동으로 받기':'공: 직접 줍기';$('mus').textContent=S.music?'음악 켜짐':'음악 꺼짐';$('snd').textContent=S.sound?'소리 켜짐':'소리 꺼짐';flowText();repText();if(S.view)setView(S.view)}
+for(const i of['tod','face','flow','rep','lvl','reb','mus','snd'])$(i).addEventListener('click',saveSet);
+function showSet(){$('lvl').textContent='타이밍: '+LV[S.lvl][0];$('reb').textContent=S.auto?'공: 자동으로 받기':'공: 직접 줍기';$('mus').textContent=S.music?'음악 켜짐':'음악 꺼짐';$('snd').textContent=S.sound?'소리 켜짐':'소리 꺼짐';flowText();repText();faceText();if(S.view)setView(S.view)}
 const ask=on=>{$('ask').hidden=!on;$('reset').hidden=on;if(on){$('keep').focus();$('ask').scrollIntoView({block:'nearest'})}};
 $('reset').onclick=()=>ask(true);$('keep').onclick=()=>{ask(false);canvas.focus()};$('set').addEventListener('click',()=>ask(false));
 $('ask').onkeydown=e=>{if(e.key==='Escape')$('keep').click()};
@@ -1493,7 +1529,7 @@ function updateCam(dt,t){let fov=40,roll=0;cam.idle+=dt;
  else if(S.view===1){if(cam.idle>1.6||shot.on)cam.yaw=wrap(cam.yaw+wrap(hoopYaw()-cam.yaw)*(1-Math.exp(-(shot.on?5:1.3)*dt)));
   const d=3.5*cam.zoom*(W<H?1.25:1),f=_a.set(Math.sin(cam.yaw)*Math.cos(cam.pitch),Math.sin(cam.pitch),Math.cos(cam.yaw)*Math.cos(cam.pitch));const rx=-Math.cos(cam.yaw)*.62,rz=Math.sin(cam.yaw)*.62;
   cl.set(P.pos.x+rx+f.x*6,2+f.y*6+P.y*.3,P.pos.z+rz+f.z*6);cp.set(P.pos.x+rx-f.x*d,Math.max(.35,1.98-f.y*d+P.y*.3),P.pos.z+rz-f.z*d);fov=W<H?68:55}
- else{if(shot.on){const o=wrap(hoopYaw()-cam.yaw);if(Math.abs(o)<.35)cam.yaw=wrap(cam.yaw+o*(1-Math.exp(-4*dt)))}
+ else{if(coarse&&S.face&&!shot.on&&!drag&&cam.idle>.8)cam.yaw=wrap(cam.yaw+wrap(hoopYaw()-cam.yaw)*(1-Math.exp(-2.4*dt)));if(shot.on){const o=wrap(hoopYaw()-cam.yaw);if(Math.abs(o)<.35)cam.yaw=wrap(cam.yaw+o*(1-Math.exp(-4*dt)))}
   eyeStep(dt);const o=EYE;o.ld=smooth((-cam.pitch-.32)/.4);const y=cam.yaw+o.bw,p=clamp(cam.pitch+o.g+o.p+o.bp,-1.35,1.25),f=.1+.14*smooth(-p/.9),sn=Math.sin(cam.yaw),cs=Math.cos(cam.yaw);roll=o.r+o.br;
   cp.set(P.pos.x+sn*f-cs*o.x,1.7-o.cr*.8+P.y+o.y,P.pos.z+cs*f+sn*o.x);cl.set(cp.x+Math.sin(y)*Math.cos(p)*5,cp.y+Math.sin(p)*5,cp.z+Math.cos(y)*Math.cos(p)*5);fov=(W<H?88:76)+o.fov}
  const k=cam.snap?1:S.view===2&&S.play?(cam.fp=damp(cam.fp??0,1,5,dt))>.97?1:1-Math.exp(-14*dt):(cam.fp=0,1-Math.exp(-(S.view===1?13:5)*dt));cam.snap=false;
@@ -1885,7 +1921,7 @@ function ambient(dt,t){windU.value=t;skyU.time.value=t;grade.uniforms.t.value=t%
 const E=new THREE.Euler();let last=0,T=0,frames=0;
 function tick(raw){T+=raw;const nearRim=!RUN.on&&ball.mode==='fly'&&shot.perfect&&shot.pts===3&&!shot.done&&ball.v.y<0&&ball.p.y<4.1&&Math.hypot(ball.p.x,ball.p.z)<1.3;slow=damp(slow,nearRim||(!RUN.on&&shot.pts===3&&shot.perfect&&shot.scored&&ball.mode==='fly'&&ball.p.y>2.2)?.35:1,14,raw);
  let dt=raw*slow;if(feel.stop>0){feel.stop-=raw;dt*=.06}frames++;if(S.play||frames<2)update(dt);else update(raw);updateCam(raw,T);feel.step(raw);if(S.play)RUN.step(feel.stop>0?raw:dt);RUN.arrow();FX.step(raw,dt);skyTick(raw);ambient(dt,T);drawNet();figStep(dt);RP.step(raw,dt);hud();music()}
-function frame(now){requestAnimationFrame(frame);if(window.game?.freeze)return;if(!W)resize();const raw=Math.min(.045,Math.max(0,(now-last)/1000)||.016),real=now-last;last=now;tick(raw);draw();pace(real)}
+function frame(now){requestAnimationFrame(frame);if(window.game?.freeze||coarse&&now>last&&now-last<9.5)return;if(!W)resize();const raw=Math.min(.045,Math.max(0,(now-last)/1000)||.016),real=now-last;last=now;tick(raw);draw();pace(real)}
 // 새 버전이 올라와도 기록을 유지
 const boot=d=>{if(d?.shots){useRec(d);saveRec();if(S.best>count(+store.get('toon-best')))store.put('toon-best',S.best)}if(d?.set){const n=S.pref;useSet(d.set);saveSet();showSet();if(S.night!==n)setTime(S.night);}board()};
 window.claude?.hot?.snapshot?.(()=>({...recData(),set:setData()}));
